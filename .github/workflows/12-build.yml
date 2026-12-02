@@ -1,0 +1,35 @@
+name: Build APK and release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Normalize file names
+        run: |
+          for f in [0-9]*-*; do [ -f "$f" ] && git mv "$f" "$(echo "$f" | sed -E 's/^[0-9]+-//')"; done
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Normalize file names" || true
+          git push || true
+          ls
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: bash build-android.sh
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete v1 --yes --cleanup-tag || true
+          gh release create v1 Quran-Recitations.apk --title "تلاوات القرآن (Android)" --notes "تحميل ملف APK وتثبيته على أندرويد"
