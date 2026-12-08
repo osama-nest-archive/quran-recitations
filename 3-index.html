@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تثبيت تطبيق تلاوات القرآن</title>
+<meta name="theme-color" content="#0f5132">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+html,body{margin:0;background:#f6f3ea;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#14271d}
+.wrap{max-width:520px;margin:0 auto;padding:24px 16px 40px}
+.card{background:#0f5132;color:#fff;border-radius:18px;padding:22px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.card h1{font-size:20px;margin:0 0 10px}
+.card p{font-size:14px;line-height:1.8;opacity:.93;margin:0 0 16px}
+.big{display:block;width:100%;background:#f6c445;color:#0b3d26;border:0;border-radius:12px;padding:16px;font-size:18px;font-weight:800;font-family:inherit}
+.ios{background:#fff;border:1px solid #d8e6da;border-radius:14px;padding:16px;margin-top:16px;font-size:14px;line-height:1.9}
+.ios b{color:#0f5132}
+.back{display:block;text-align:center;margin-top:18px;color:#0f5132;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>ثبّت تطبيق تلاوات القرآن</h1>
+    <p>يفتح من أيقونة على شاشتك زي أي تطبيق، ويشتغل من غير نت بعد ما ينزّل التلاوات.</p>
+    <button class="big" id="go">📲 ثبّت التطبيق</button>
+  </div>
+  <div class="ios" id="ios" hidden>
+    على الآيفون: اضغط زر المشاركة <b>⤴</b> تحت في سفاري، وبعدين <b>«إضافة إلى الشاشة الرئيسية»</b>.
+  </div>
+  <a class="back" href="../">فتح التطبيق</a>
+</div>
+<script>
+let deferred = null;
+const btn = document.getElementById('go');
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
+const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+if (ios || standalone) { document.getElementById('ios').hidden = !ios; }
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; btn.textContent = '📲 ثبّت التطبيق الآن'; });
+btn.onclick = async () => {
+  if (deferred) { deferred.prompt(); try { await deferred.userChoice; } catch (e) {} deferred = null; return; }
+  document.getElementById('ios').hidden = false;
+  btn.textContent = 'اتبع الخطوات تحت ⤵';
+};
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});
+</script>
+</body>
+</html>
