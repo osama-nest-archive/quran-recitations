@@ -42,7 +42,7 @@ export function initApp(root, D) {
   const installBar = el('div', 'qa-installbar'); installBar.hidden = true;
   player.append(badge, dlInfo, installBar);
   const st = document.createElement('style');
-  st.textContent = '.qa-resume{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff8e1;border:1px solid #e6d9a8;border-radius:10px;padding:8px;margin:6px 0;font-size:13px}.qa-resume span{flex:1;min-width:140px}.qa-badge{font-size:11px;color:#666;margin-top:4px}.qa-badge.qa-off{color:#b3261e;font-weight:700}.qa-installbar{margin-top:6px}.qa-dlinfo{font-size:11px;color:#777;margin-top:4px}.qa-dlbox{background:#eef6ef;border:1px solid #bcd8c1;border-radius:10px;padding:8px;margin-top:6px;font-size:12px}.qa-bar{height:8px;background:#d8e6da;border-radius:6px;overflow:hidden;margin:6px 0}.qa-bar i{display:block;height:100%;background:#0f5132;transition:width .3s}.qa-dlh{font-size:11px;color:#555}.qa-offstat{font-size:12px;margin-top:4px;font-weight:700}.qa-offstat.ok{color:#0f5132}.qa-offstat.miss{color:#b3261e}.qa-icard{position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#0f5132;color:#fff;border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-family:inherit;text-align:center}.qa-icard-h{font-size:18px;font-weight:800;margin-bottom:8px}.qa-icard-b{font-size:13px;line-height:1.7;opacity:.92;margin-bottom:12px}.qa-icard-btn{display:block;width:100%;background:#f6c445;color:#0b3d26;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:800;font-family:inherit}.qa-icard-x{display:block;width:100%;background:transparent;color:#cfe3d5;border:0;padding:10px;font-size:13px;font-family:inherit}.qa-installbtn{background:#f6c445;color:#0b3d26;font-weight:800}';
+  st.textContent = '.qa-resume{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff8e1;border:1px solid #e6d9a8;border-radius:10px;padding:8px;margin:6px 0;font-size:13px}.qa-resume span{flex:1;min-width:140px}.qa-badge{font-size:11px;color:#666;margin-top:4px}.qa-badge.qa-off{color:#b3261e;font-weight:700}.qa-installbar{margin-top:6px}.qa-dlinfo{font-size:11px;color:#777;margin-top:4px}.qa-dlbox{display:block;background:#eef6ef;border:1px solid #bcd8c1;border-radius:10px;padding:10px;margin-top:6px;font-size:12px}.qa-dlb{display:block;line-height:1.7;margin:0 0 8px;white-space:normal}.qa-bar{display:block;height:10px;background:#d8e6da;border-radius:6px;overflow:hidden;margin:0 0 8px;position:relative}.qa-bar i{display:block;height:100%;background:#0f5132;transition:width .3s}.qa-dlh{display:block;font-size:11px;color:#555;line-height:1.6;margin:0}.qa-offstat{font-size:12px;margin-top:4px;font-weight:700}.qa-offstat.ok{color:#0f5132}.qa-offstat.miss{color:#b3261e}.qa-icard{position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#0f5132;color:#fff;border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-family:inherit;text-align:center}.qa-icard-h{font-size:18px;font-weight:800;margin-bottom:8px}.qa-icard-b{font-size:13px;line-height:1.7;opacity:.92;margin-bottom:12px}.qa-icard-btn{display:block;width:100%;background:#f6c445;color:#0b3d26;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:800;font-family:inherit}.qa-icard-x{display:block;width:100%;background:transparent;color:#cfe3d5;border:0;padding:10px;font-size:13px;font-family:inherit}.qa-installbtn{background:#f6c445;color:#0b3d26;font-weight:800}';
   document.head.append(st);
 
   let queue = null; // {kind:'surah', r, m, list, pos} | {kind:'ayah', folder, name, s, a, continuous}
@@ -301,6 +301,9 @@ export function initApp(root, D) {
   }
   (async function autoStart() {
     await Q.restore();
+    const rq = Q.state();
+    if (rq && rq.total && rq.missing > 0) { offStatus(); Q.resume(); return; }
+    if (rq && rq.total) { offStatus(); return; }
     let done = null; try { done = localStorage.getItem('qa-offline-started'); } catch (e) {}
     if (done) { offStatus(); return; }
     const cn = navigator.connection || {};
@@ -1268,4 +1271,4 @@ export function initApp(root, D) {
 
   offerResume(); net(); refreshDl();
   { let k0 = 'r'; try { k0 = localStorage.getItem('qa-tab') || 'r'; } catch (e) {} showTab(panels[k0] ? k0 : 'r'); }
-}
+                                       }
