@@ -369,14 +369,16 @@ export function initApp(root, D) {
     card.append(big, later);
     document.body.append(card);
     const kill = (ev) => { if (ev && ev.target && card.contains(ev.target)) return; instMark(); hideCard(); cleanup(); };
+    const y0 = window.scrollY || 0;
+    const onScroll = () => { if (Math.abs((window.scrollY || 0) - y0) > 24) kill(); };
     function cleanup() {
-      window.removeEventListener('scroll', kill);
+      window.removeEventListener('scroll', onScroll);
       document.removeEventListener('click', kill, true);
       document.removeEventListener('touchstart', kill, true);
       try { audio.removeEventListener('playing', kill); } catch (e) {}
     }
     setTimeout(() => {
-      window.addEventListener('scroll', kill, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
       document.addEventListener('click', kill, true);
       document.addEventListener('touchstart', kill, true);
       try { audio.addEventListener('playing', kill); } catch (e) {}
@@ -1287,4 +1289,4 @@ export function initApp(root, D) {
 
   offerResume(); net(); refreshDl();
   { let k0 = 'r'; try { k0 = localStorage.getItem('qa-tab') || 'r'; } catch (e) {} showTab(panels[k0] ? k0 : 'r'); }
-          }
+                                                                                                                                                                                                                                 }
