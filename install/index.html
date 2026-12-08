@@ -26,7 +26,7 @@ html,body{margin:0;background:#f6f3ea;font-family:system-ui,-apple-system,"Segoe
   <div class="card">
     <h1>ثبّت تطبيق تلاوات القرآن</h1>
     <p>يفتح من أيقونة على شاشتك زي أي تطبيق، ويشتغل من غير نت بعد ما ينزّل التلاوات.</p>
-    <button class="big" id="go">📲 ثبّت التطبيق</button>
+    <button class="big" id="go"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:6px"><path d="M12 3v11"/><path d="M7.5 9.5 12 14l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg> ثبّت التطبيق</button>
   </div>
   <div class="ios" id="ios" hidden>
     على الآيفون: اضغط زر المشاركة <b>⤴</b> تحت في سفاري، وبعدين <b>«إضافة إلى الشاشة الرئيسية»</b>.
@@ -39,7 +39,8 @@ const btn = document.getElementById('go');
 const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
 const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 if (ios || standalone) { document.getElementById('ios').hidden = !ios; }
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; btn.textContent = '📲 ثبّت التطبيق الآن'; });
+const ICON = document.querySelector('#go svg').outerHTML;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; btn.innerHTML = ICON + ' ثبّت التطبيق الآن'; });
 btn.onclick = async () => {
   if (deferred) { deferred.prompt(); try { await deferred.userChoice; } catch (e) {} deferred = null; return; }
   document.getElementById('ios').hidden = false;
