@@ -1180,9 +1180,21 @@ export function initApp(root, D) {
       }
     };
     // meanings — من معاني الكلمات (معاجم موثّقة)، مفيش أي نص تفسير
+    function firstGloss(txt) {
+      let t = String(txt || '').replace(/\s+/g, ' ').trim();
+      const cut = t.split(/[؛.،:]\s*/).filter((x) => x.length >= 6);
+      if (cut.length) t = cut[0];
+      t = t.replace(/[\s؛.،:]+$/, '');
+      if (t.length > 64) {
+        const h = t.slice(0, 64);
+        const k = h.lastIndexOf(' ');
+        t = (k > 30 ? h.slice(0, k) : h) + '…';
+      }
+      return t;
+    }
     lib.word = (d) => {
       if (!MEAN) return null;
-      const heads = Object.values(MEAN.roots).filter((y) => y && y.d && y.d.length >= 14);
+      const heads = Object.values(MEAN.roots).filter((y) => y && y.d && firstGloss(y.d).length >= 8);
       for (let t = 0; t < 80; t++) {
         const s2 = 1 + Math.floor(Math.random() * 114);
         const a2 = 1 + Math.floor(Math.random() * S[s2 - 1][1]);
@@ -1190,10 +1202,18 @@ export function initApp(root, D) {
         if (!ws.length) continue;
         const w = ws[Math.floor(Math.random() * ws.length)];
         const m = MEAN.roots[MEAN.words[normWord(w)]];
-        if (!m || !m.d || m.d.length < 14) continue;
-        const ds = shuffle(heads).filter((y) => y.d !== m.d && Math.abs(y.d.length - m.d.length) < 70).slice(0, 3);
+        const short = firstGloss(m && m.d);
+        if (!short || short.length < 8) continue;
+        const used = new Set([short]); const ds = [];
+        for (const y of shuffle(heads)) {
+          if (y.d === m.d) continue;
+          const g = firstGloss(y.d);
+          if (g.length < 8 || used.has(g) || Math.abs(g.length - short.length) > 25) continue;
+          used.add(g); ds.push(g);
+          if (ds.length === 3) break;
+        }
         if (ds.length < 3) continue;
-        return { type: 'معاني كلمات', q: 'ما معنى «' + w + '» في المعجم؟', show: T[s2 - 1][a2 - 1], opts: shuffle([m.d, ...ds.map((y) => y.d)]), ans: m.d,
+        return { type: 'معاني كلمات', q: 'ما معنى «' + w + '» في المعجم؟', show: T[s2 - 1][a2 - 1], opts: shuffle([short, ...ds]), ans: short,
           note: 'المصدر: ' + m.s + ' — دي معاني كلمات من معجم، مش تفسير. ' + ref(s2, a2) };
       }
     };
@@ -1293,4 +1313,4 @@ export function initApp(root, D) {
 
   offerResume(); net(); refreshDl();
   { let k0 = 'r'; try { k0 = localStorage.getItem('qa-tab') || 'r'; } catch (e) {} showTab(panels[k0] ? k0 : 'r'); }
-                                   }
+}
