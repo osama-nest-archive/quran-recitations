@@ -36,6 +36,7 @@ export function initApp(root, D) {
   const perr = el('div', 'qa-err'); perr.hidden = true;
   player.append(title, sub, audio, ctr, perr);
   // --- PWA extras: download-for-offline button, badges, install bar ---
+  const IC_INSTALL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:6px"><path d="M12 3v11"/><path d="M7.5 9.5 12 14l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>';
   const bDl = el('button', 'qa-btn', '⬇ تحميل'); bDl.type = 'button'; ctr.append(bDl);
   const badge = el('div', 'qa-badge'); badge.hidden = true;
   const dlInfo = el('div', 'qa-dlinfo');
@@ -358,7 +359,8 @@ export function initApp(root, D) {
     const ios = mode === 'ios';
     const card = el('div', 'qa-icard'); card.id = 'qa-install-card';
     card.innerHTML = '<span class="qa-icard-t">' + (ios ? 'ثبّت التطبيق: زر المشاركة ⤴ ← «إضافة إلى الشاشة الرئيسية»' : 'ثبّت التطبيق على شاشة تليفونك') + '</span>';
-    const big = el('button', 'qa-icard-btn', ios ? 'تمام' : '📲 تثبيت'); big.type = 'button';
+    const big = el('button', 'qa-icard-btn', ios ? 'تمام' : 'تثبيت'); big.type = 'button';
+    if (!ios) big.innerHTML = IC_INSTALL + 'تثبيت';
     const later = el('button', 'qa-icard-x', '✕'); later.type = 'button';
     big.onclick = async () => {
       instMark();
@@ -393,7 +395,8 @@ export function initApp(root, D) {
     if (ios && !isStandalone()) setTimeout(() => showInstallCard('ios'), 900);
     else setTimeout(() => { if (deferred) showInstallCard('chrome'); }, 900);
   }
-  const bInst = el('button', 'qa-btn qa-installbtn', '📲 تثبيت التطبيق'); bInst.type = 'button';
+  const bInst = el('button', 'qa-btn qa-installbtn', 'تثبيت التطبيق'); bInst.type = 'button';
+  bInst.innerHTML = IC_INSTALL + 'تثبيت التطبيق';
   bInst.onclick = () => { if (deferred) { deferred.prompt(); deferred = null; } else showInstallCard(/iphone|ipad/i.test(navigator.userAgent) ? 'ios' : 'chrome'); };
   ctr.insertBefore(bInst, ctr.firstChild);
   if (installBar && installBar.parentNode) installBar.remove();
@@ -1290,4 +1293,4 @@ export function initApp(root, D) {
 
   offerResume(); net(); refreshDl();
   { let k0 = 'r'; try { k0 = localStorage.getItem('qa-tab') || 'r'; } catch (e) {} showTab(panels[k0] ? k0 : 'r'); }
-                    }
+            }
