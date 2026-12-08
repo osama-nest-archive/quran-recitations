@@ -3,7 +3,7 @@
 set -e
 P=android-build
 rm -rf $P; mkdir -p $P/app/src/main/java/app/tilawat $P/app/src/main/assets/www $P/app/src/main/res/values $P/app/src/main/res/mipmap-anydpi-v26 $P/app/src/main/res/mipmap-xxxhdpi $P/app/src/main/res/drawable
-cp index.html quran.js style.css data.json qa.json manifest.webmanifest $P/app/src/main/assets/www/
+cp index.html quran.js style.css data.json manifest.webmanifest $P/app/src/main/assets/www/
 cp icon-192.png $P/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
 cp icon-maskable-512.png $P/app/src/main/res/drawable/ic_fg.png
 cat > $P/app/src/main/res/values/colors.xml <<'X'
