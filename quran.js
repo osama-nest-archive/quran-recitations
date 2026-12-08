@@ -42,7 +42,7 @@ export function initApp(root, D) {
   const installBar = el('div', 'qa-installbar'); installBar.hidden = true;
   player.append(badge, dlInfo, installBar);
   const st = document.createElement('style');
-  st.textContent = '.qa-resume{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff8e1;border:1px solid #e6d9a8;border-radius:10px;padding:8px;margin:6px 0;font-size:13px}.qa-resume span{flex:1;min-width:140px}.qa-badge{font-size:11px;color:#666;margin-top:4px}.qa-badge.qa-off{color:#b3261e;font-weight:700}.qa-installbar{margin-top:6px}.qa-dlinfo{font-size:11px;color:#777;margin-top:4px}.qa-dlbox{display:block;background:#eef6ef;border:1px solid #bcd8c1;border-radius:10px;padding:10px;margin-top:6px;font-size:12px}.qa-dlb{display:block;line-height:1.7;margin:0 0 8px;white-space:normal}.qa-bar{display:block;height:10px;background:#d8e6da;border-radius:6px;overflow:hidden;margin:0 0 8px;position:relative}.qa-bar i{display:block;height:100%;background:#0f5132;transition:width .3s}.qa-dlh{display:block;font-size:11px;color:#555;line-height:1.6;margin:0}.qa-offstat{font-size:12px;margin-top:4px;font-weight:700}.qa-offstat.ok{color:#0f5132}.qa-offstat.miss{color:#b3261e}.qa-icard{position:relative;z-index:9999;display:flex;align-items:center;gap:8px;background:#f6c445;color:#0b3d26;padding:10px 12px;border-radius:12px;margin:8px 8px 0;box-shadow:0 4px 12px rgba(0,0,0,.18);border:2px solid #0f5132;font-family:inherit}.qa-icard-t{flex:1;font-size:12.5px;line-height:1.5;text-align:right}.qa-icard-btn{background:#0f5132;color:#fff;border:0;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:800;font-family:inherit;white-space:nowrap}.qa-icard-x{background:transparent;color:#5b4a12;border:0;font-size:18px;padding:4px 8px;font-family:inherit}.qa-installbtn{background:#f6c445;color:#0b3d26;font-weight:800}';
+  st.textContent = '.qa-resume{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff8e1;border:1px solid #e6d9a8;border-radius:10px;padding:8px;margin:6px 0;font-size:13px}.qa-resume span{flex:1;min-width:140px}.qa-badge{font-size:11px;color:#666;margin-top:4px}.qa-badge.qa-off{color:#b3261e;font-weight:700}.qa-installbar{margin-top:6px}.qa-dlinfo{font-size:11px;color:#777;margin-top:4px}.qa-dlbox{display:block;background:#eef6ef;border:1px solid #bcd8c1;border-radius:10px;padding:10px;margin-top:6px;font-size:12px}.qa-dlb{display:block;line-height:1.7;margin:0 0 8px;white-space:normal}.qa-bar{display:block;height:10px;background:#d8e6da;border-radius:6px;overflow:hidden;margin:0 0 8px;position:relative}.qa-bar i{display:block;height:100%;background:#0f5132;transition:width .3s}.qa-dlh{display:block;font-size:11px;color:#555;line-height:1.6;margin:0}.qa-offstat{font-size:12px;margin-top:4px;font-weight:700}.qa-offstat.ok{color:#0f5132}.qa-offstat.miss{color:#b3261e}.qa-icard{position:fixed;left:0;right:0;top:0;z-index:2147483000;display:flex;align-items:center;gap:8px;background:#f6c445;color:#0b3d26;padding:12px 12px;border-radius:0 0 14px 14px;margin:0;box-shadow:0 4px 12px rgba(0,0,0,.18);border:2px solid #0f5132;font-family:inherit}.qa-icard-t{flex:1;font-size:12.5px;line-height:1.5;text-align:right}.qa-icard-btn{background:#0f5132;color:#fff;border:0;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:800;font-family:inherit;white-space:nowrap}.qa-icard-x{background:transparent;color:#5b4a12;border:0;font-size:18px;padding:4px 8px;font-family:inherit}.qa-installbtn{background:#f6c445;color:#0b3d26;font-weight:800}';
   document.head.append(st);
 
   let queue = null; // {kind:'surah', r, m, list, pos} | {kind:'ayah', folder, name, s, a, continuous}
@@ -367,7 +367,7 @@ export function initApp(root, D) {
     };
     later.onclick = () => { instMark(); hideCard(); cleanup(); };
     card.append(big, later);
-    try { if (ctr && ctr.parentNode) ctr.parentNode.insertBefore(card, ctr); else { const h = document.getElementById('root') || document.body; h.insertBefore(card, h.firstChild); } } catch (e) { document.body.append(card); }
+    document.body.append(card);
     const kill = (ev) => { if (ev && ev.target && card.contains(ev.target)) return; instMark(); hideCard(); cleanup(); };
     const y0 = window.scrollY || 0;
     const onScroll = () => { if (Math.abs((window.scrollY || 0) - y0) > 24) kill(); };
@@ -1289,4 +1289,4 @@ export function initApp(root, D) {
 
   offerResume(); net(); refreshDl();
   { let k0 = 'r'; try { k0 = localStorage.getItem('qa-tab') || 'r'; } catch (e) {} showTab(panels[k0] ? k0 : 'r'); }
-      }
+        }
