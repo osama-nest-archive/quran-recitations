@@ -277,7 +277,8 @@ export function initTasmee(p, ctx) {
   }
 
   function report(final) {
-    const total = exp.length;
+    const attempted = st.filter((x) => x !== 0).length;
+    const total = attempted || exp.length;
     const ok = okCount();
     const acc = total ? ok / total : 0;
     sess.hidden = true;
@@ -285,7 +286,8 @@ export function initTasmee(p, ctx) {
     resBox.innerHTML = '';
     const grade = acc >= 0.98 ? 'ما شاء الله، تسميع متقن' : acc >= 0.9 ? 'كويس جدًا، فيه لخبطة بسيطة' : acc >= 0.7 ? 'محتاج مراجعة' : 'راجع المقطع تاني';
     resBox.append(el('div', 'qa-dh', 'نتيجة التسميع — ' + S[surah - 1][0]));
-    resBox.append(el('div', 'qa-hint', 'الكلمات الصحيحة: ' + ok + ' من ' + total + ' · الدقة: ' + Math.round(acc * 100) + '٪ · ' + grade));
+    const scope = (attempted && attempted < exp.length) ? ' (اتسمّع ' + attempted + ' من ' + exp.length + ' كلمة)' : '';
+    resBox.append(el('div', 'qa-hint', 'الكلمات الصحيحة: ' + ok + ' من ' + total + scope + ' · الدقة: ' + Math.round(acc * 100) + '٪ · ' + grade));
     const bar = el('div', 'qa-bar'); const fill = el('i', ''); fill.style.width = Math.round(acc * 100) + '%'; bar.append(fill); resBox.append(bar);
     if (errs.length) {
       const list = el('div', 'qa-acard');
