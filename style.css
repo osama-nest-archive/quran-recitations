@@ -1,6 +1,6 @@
 .qa-root{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;max-width:640px;margin:0 auto;padding:12px;color:#14271d;background:#f6f3ea;box-sizing:border-box}
 .qa-root *{box-sizing:border-box;font-family:inherit}
-.qa-player{background:linear-gradient(160deg,#0f5132,#198754);color:#fff;border-radius:18px;padding:14px;margin-bottom:10px}
+.qa-player{background:linear-gradient(160deg,#0f5132,#198754);color:#fff;border-radius:18px;padding:14px;margin-bottom:10px;overflow:hidden}
 .qa-ptitle{font-size:20px;font-weight:700}
 .qa-psub{font-size:13px;opacity:.85;margin:2px 0 10px}
 .qa-player audio{width:100%;height:40px;direction:ltr}
