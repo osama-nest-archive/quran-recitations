@@ -46,6 +46,7 @@ export function makeQueue() {
 
   async function one(item) {
     if (item.done) return;
+    if (await has(item.url)) { item.done = true; return; }
     const t0 = Date.now();
     try {
       const res = await fetch(item.url, { mode: 'no-cors' });
