@@ -1,4 +1,4 @@
-const C = 'quran-v21';
+const C = 'quran-v22';
 const AUDIO = 'qa-audio-v1';
 const A = ['./', 'index.html', 'quran.js', 'offline.js', 'tasmee.js', 'more.js', 'meanings.js', 'meanings.json', 'mutashabihat.json', 'style.css', 'data.json', 'manifest.webmanifest', 'install/index.html', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'amiri-quran-arabic.woff2', 'amiri-arabic.woff2', 'amiri-bold-arabic.woff2'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(A)).catch(() => {})); self.skipWaiting(); });
