@@ -312,9 +312,9 @@ export function initApp(root, D) {
     const ri = o && typeof o.r === 'number' ? o.r : 0, mi = o && typeof o.m === 'number' ? o.m : 0;
     const n = (R[ri] ? (R[ri][1][mi || 0][2] || S).length : 114);
     const est = Math.round((n * 6.8)) + ' ميجا تقريبًا';
-    if (/cellular/.test(cn.type || '')) {
+    if (String(cn.type || '') !== 'wifi') { // نسأل إلا لو واي فاي متأكد — على iOS الـAPI مش موجود فمينفعش ننزّل 300 ميجا من غير سؤال
       dlBox.hidden = false;
-      dlBox.innerHTML = '<div class="qa-dlb">تنزيل «' + esc(R[ri] ? R[ri][0] : '') + '» للاستخدام أوفلاين بحجم ' + est + ' على بيانات الموبايل؟</div>';
+      dlBox.innerHTML = '<div class="qa-dlb">تنزيل «' + esc(R[ri] ? R[ri][0] : '') + '» للاستخدام أوفلاين — حوالي ' + est + '؟ (لو مش على واي فاي هيتحمّل من بياناتك)</div>';
       const bYes = el('button', 'qa-btn', 'نزّل دلوقتي'); bYes.type = 'button';
       const bNo = el('button', 'qa-btn', 'لاحقًا على واي فاي'); bNo.type = 'button';
       bYes.onclick = () => { dlBox.innerHTML = ''; startAll(ri, mi); };
@@ -1289,4 +1289,4 @@ export function initApp(root, D) {
 
   offerResume(); net(); refreshDl();
   { let k0 = 'r'; try { k0 = localStorage.getItem('qa-tab') || 'r'; } catch (e) {} showTab(panels[k0] ? k0 : 'r'); }
-        }
+      }
