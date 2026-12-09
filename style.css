@@ -135,3 +135,9 @@ textarea.qa-input{width:100%;box-sizing:border-box;margin-top:8px;font-size:16px
 
 .qa-credit{font-size:11.5px;line-height:1.9;color:#7a7967;margin:14px 4px 30px;border-top:1px dashed #d9d3bf;padding-top:8px}
 .qa-credit a{color:#0f5132}
+
+/* quality floor: keyboard focus ring + reduced motion */
+.qa-root button:focus-visible,.qa-root a:focus-visible,.qa-root input:focus-visible,.qa-root select:focus-visible,.qa-navb:focus-visible{outline:3px solid #f6c445;outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion: reduce){
+  .qa-root *,.qa-sheet{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
