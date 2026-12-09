@@ -28,8 +28,8 @@ export function initApp(root, D) {
   const audio = document.createElement('audio');
   audio.controls = true; audio.preload = 'none';
   const ctr = el('div', 'qa-ctr');
-  const bPrev = el('button', 'qa-btn', '⏮ السابق');
-  const bNext = el('button', 'qa-btn', 'التالي ⏭');
+  const bPrev = el('button', 'qa-btn'); bPrev.innerHTML = '<span class="qa-ico">⏮</span><span>السابق</span>';
+  const bNext = el('button', 'qa-btn'); bNext.innerHTML = '<span class="qa-ico">⏭</span><span>التالي</span>';
   const bSpeed = el('button', 'qa-btn', '1×');
   [bPrev, bNext, bSpeed].forEach((b) => (b.type = 'button'));
   ctr.append(bPrev, bNext, bSpeed);
@@ -43,7 +43,7 @@ export function initApp(root, D) {
   const installBar = el('div', 'qa-installbar'); installBar.hidden = true;
   player.append(badge, dlInfo, installBar);
   const st = document.createElement('style');
-  st.textContent = '.qa-resume{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff8e1;border:1px solid #e6d9a8;border-radius:10px;padding:8px;margin:6px 0;font-size:13px}.qa-resume span{flex:1;min-width:140px}.qa-badge{font-size:11px;color:#666;margin-top:4px}.qa-badge.qa-off{color:#b3261e;font-weight:700}.qa-installbar{margin-top:6px}.qa-dlinfo{font-size:11px;color:#777;margin-top:4px}.qa-dlbox{display:block;background:#eef6ef;color:#14271d;border:1px solid #bcd8c1;border-radius:10px;padding:10px;margin-top:6px;font-size:12px}.qa-dlb{display:block;line-height:1.7;margin:0 0 8px;white-space:normal}.qa-bar{display:block;height:10px;background:#d8e6da;border-radius:6px;overflow:hidden;margin:0 0 8px;position:relative}.qa-bar i{display:block;height:100%;background:#0f5132;transition:width .3s}.qa-dlh{display:block;font-size:11px;color:#555;line-height:1.6;margin:0}.qa-dlbox .qa-btn{background:#0f5132;color:#fff;border-color:#0f5132}.qa-offstat{font-size:12px;margin-top:4px;font-weight:700}.qa-offstat.ok{color:#0f5132}.qa-offstat.miss{color:#b3261e}.qa-icard{position:fixed;left:8px;right:8px;bottom:66px;z-index:2147483000;display:flex;align-items:center;gap:8px;background:#f6c445;color:#0b3d26;padding:12px;border-radius:14px;margin:0;box-shadow:0 4px 12px rgba(0,0,0,.18);border:2px solid #0f5132;font-family:inherit}.qa-icard-t{flex:1;font-size:12.5px;line-height:1.5;text-align:right}.qa-icard-btn{background:#0f5132;color:#fff;border:0;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:800;font-family:inherit;white-space:nowrap}.qa-icard-x{background:transparent;color:#5b4a12;border:0;font-size:18px;padding:4px 8px;font-family:inherit}.qa-installbtn{background:#f6c445;color:#0b3d26;font-weight:800}';
+  st.textContent = '.qa-ctr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}.qa-ctr .qa-btn{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;padding:4px 1px;font-size:12px;line-height:1.2;min-width:0;box-sizing:border-box;white-space:nowrap;overflow:hidden}.qa-ctr .qa-ico{font-size:14px;line-height:1}.qa-ctr .qa-installbtn svg{margin:0!important;display:block}.qa-resume{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff8e1;border:1px solid #e6d9a8;border-radius:10px;padding:8px;margin:6px 0;font-size:13px}.qa-resume span{flex:1;min-width:140px}.qa-badge{font-size:12.5px;color:#d7efde;margin-top:6px;font-weight:600}.qa-badge.qa-off{color:#ffd8d2;font-weight:800}.qa-installbar{margin-top:6px}.qa-dlinfo{font-size:12px;color:#d7efde;margin-top:6px;line-height:1.6}.qa-dlbox{display:block;background:#eef6ef;color:#14271d;border:1px solid #bcd8c1;border-radius:10px;padding:10px;margin-top:6px;font-size:12px}.qa-dlb{display:block;line-height:1.7;margin:0 0 8px;white-space:normal}.qa-bar{display:block;height:10px;background:#d8e6da;border-radius:6px;overflow:hidden;margin:0 0 8px;position:relative}.qa-bar i{display:block;height:100%;background:#0f5132;transition:width .3s}.qa-dlh{display:block;font-size:11px;color:#555;line-height:1.6;margin:0}.qa-dlbox .qa-btn{background:#0f5132;color:#fff;border-color:#0f5132}.qa-offstat{font-size:12px;margin-top:4px;font-weight:700}.qa-offstat.ok{color:#0f5132}.qa-offstat.miss{color:#b3261e}.qa-icard{position:fixed;left:8px;right:8px;bottom:66px;z-index:2147483000;display:flex;align-items:center;gap:8px;background:#f6c445;color:#0b3d26;padding:12px;border-radius:14px;margin:0;box-shadow:0 4px 12px rgba(0,0,0,.18);border:2px solid #0f5132;font-family:inherit}.qa-icard-t{flex:1;font-size:12.5px;line-height:1.5;text-align:right}.qa-icard-btn{background:#0f5132;color:#fff;border:0;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:800;font-family:inherit;white-space:nowrap}.qa-icard-x{background:transparent;color:#5b4a12;border:0;font-size:18px;padding:4px 8px;font-family:inherit}.qa-installbtn{background:#f6c445;color:#0b3d26;font-weight:800}';
   document.head.append(st);
 
   let queue = null; // {kind:'surah', r, m, list, pos} | {kind:'ayah', folder, name, s, a, continuous}
@@ -251,7 +251,7 @@ export function initApp(root, D) {
   async function refreshDl() {
     const url = curUrl();
     if (!url) { bDl.textContent = '⬇ تحميل'; bDl.disabled = true; }
-    else { bDl.disabled = false; bDl.textContent = (await isCached(url)) ? '✔ محمّلة — تشتغل أوفلاين' : '⬇ تحميل للاستخدام أوفلاين'; }
+    else { bDl.disabled = false; bDl.textContent = (await isCached(url)) ? '✔ محمّلة' : '⬇ تحميل'; }
     const n = await dlCount();
     dlInfo.textContent = n ? ('محفوظ على جهازك: ' + n + ' ملف صوت — يشتغل من غير نت') : 'مفيش صوت محفوظ — التطبيق بينزّل القرآن كله أوفلاين أول ما تفتحه على واي فاي';
   }
@@ -264,6 +264,7 @@ export function initApp(root, D) {
     if (!st.total) { dlBox.hidden = true; return; }
     bLater.hidden = true;
     dlBox.hidden = false;
+    dlInfo.hidden = !!(st.active && !st.finished);
     const pct = Math.round((100 * st.done) / st.total);
     dlBox.innerHTML = '<div class="qa-dlb">' + (st.finished ? '✔ «' + esc(st.label) + '» اتنزّل بالكامل — بيشتغل أوفلاين' : 'بننزّل «' + esc(st.label) + '»: ' + st.done + ' من ' + st.total + ' ' + st.unit + ' (' + pct + '%)') + '</div>'
       + '<div class="qa-bar"><i style="width:' + pct + '%"></i></div>'
@@ -348,7 +349,7 @@ export function initApp(root, D) {
   function net() {
     const on = navigator.onLine;
     badge.hidden = false;
-    badge.textContent = on ? 'متصل — كل التلاوات متاحة' : 'أوفلاين — اللي بيشتغل هو الصوت اللي حمّلته، والباقي محتاج نت';
+    badge.textContent = on ? '✓ متصل — كل التلاوات متاحة' : 'أوفلاين — الصوت المحمّل بس هو اللي شغال';
     badge.classList.toggle('qa-off', !on);
   }
   window.addEventListener('online', net); window.addEventListener('offline', net);
@@ -403,8 +404,8 @@ export function initApp(root, D) {
     if (ios && !isStandalone()) setTimeout(() => showInstallCard('ios'), 900);
     else setTimeout(() => { if (deferred) showInstallCard('chrome'); }, 900);
   }
-  const bInst = el('button', 'qa-btn qa-installbtn', 'تثبيت التطبيق'); bInst.type = 'button';
-  bInst.innerHTML = IC_INSTALL + 'تثبيت التطبيق';
+  const bInst = el('button', 'qa-btn qa-installbtn', 'تثبيت'); bInst.type = 'button';
+  bInst.innerHTML = IC_INSTALL + '<span>تثبيت</span>';
   bInst.onclick = () => { if (deferred) { deferred.prompt(); deferred = null; } else showInstallCard(/iphone|ipad/i.test(navigator.userAgent) ? 'ios' : 'chrome'); };
   ctr.insertBefore(bInst, ctr.firstChild);
   if (installBar && installBar.parentNode) installBar.remove();
@@ -778,7 +779,7 @@ export function initApp(root, D) {
 
   // ---------- switch reciter from the same ayah ----------
   (function () {
-    const b = el('button', 'qa-btn', '↻ قارئ آخر'); b.type = 'button'; ctr.append(b);
+    const b = el('button', 'qa-btn'); b.innerHTML = '<span class="qa-ico">↻</span><span>قارئ آخر</span>'; b.type = 'button'; ctr.append(b);
     const box = el('div', 'qa-swap'); box.hidden = true; player.append(box);
     b.onclick = () => {
       if (!queue || queue.kind !== 'surah') { box.hidden = false; box.textContent = 'شغّل سورة الأول، وبعدين اختر قارئًا تاني يكمّل من نفس الآية.'; return; }
@@ -1321,4 +1322,4 @@ export function initApp(root, D) {
 
   offerResume(); net(); refreshDl();
   { let k0 = 'r'; try { k0 = localStorage.getItem('qa-tab') || 'r'; } catch (e) {} showTab(panels[k0] ? k0 : 'r'); }
-                                                                           }
+    }
