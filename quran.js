@@ -268,6 +268,8 @@ export function initApp(root, D) {
     dlBox.innerHTML = '<div class="qa-dlb">' + (st.finished ? '✔ «' + esc(st.label) + '» اتنزّل بالكامل — بيشتغل أوفلاين' : 'بننزّل «' + esc(st.label) + '»: ' + st.done + ' من ' + st.total + ' ' + st.unit + ' (' + pct + '%)') + '</div>'
       + '<div class="qa-bar"><i style="width:' + pct + '%"></i></div>'
       + '<div class="qa-dlh">حوالي ' + fmtMB(st.bytes) + ' محمّلة من ' + fmtMB(st.est) + (st.finished ? '' : ' · فاضل تقريبًا ' + fmtEta(st.eta)) + '</div>';
+    if (st.active && !st.finished) { offStat.hidden = true; return; }
+    offStat.hidden = false;
     offStat.className = 'qa-offstat ' + (st.missing ? 'miss' : 'ok');
     offStat.textContent = st.missing ? ('أوفلاين: ناقص ' + st.missing + ' ' + st.unit + ' من «' + st.label + '»') : ('أوفلاين كامل ✓ — «' + st.label + '» محفوظ بالكامل');
   });
@@ -1319,4 +1321,4 @@ export function initApp(root, D) {
 
   offerResume(); net(); refreshDl();
   { let k0 = 'r'; try { k0 = localStorage.getItem('qa-tab') || 'r'; } catch (e) {} showTab(panels[k0] ? k0 : 'r'); }
-                                                                                         }
+                                                                           }
