@@ -3,7 +3,7 @@ const CACHE = 'qa-audio-v1';
 const DB = 'qa-offline';
 const STORE = 'queue';
 const CONC = 3;
-export const EVERYAYAH = { 'ahmad-hudhaifi': 'Hudhaify_64kbps' };
+export const EVERYAYAH = { 'ahmad-hudhaifi': 'Hudhaify_32kbps' };
 export function ayahFolder(slug) {
   if (!slug) return null;
   for (const k in EVERYAYAH) if (slug.indexOf(k) >= 0) return EVERYAYAH[k];
