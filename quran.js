@@ -253,15 +253,16 @@ export function initApp(root, D) {
     if (!url) { bDl.textContent = '⬇ تحميل'; bDl.disabled = true; }
     else { bDl.disabled = false; bDl.textContent = (await isCached(url)) ? '✔ محمّلة — تشتغل أوفلاين' : '⬇ تحميل للاستخدام أوفلاين'; }
     const n = await dlCount();
-    dlInfo.textContent = n ? ('محفوظ على جهازك: ' + n + ' ملف صوت — يشتغل من غير نت') : 'مفيش صوت محفوظ — نزّل السورة اللي بتسمعها عشان تشتغل من غير نت';
+    dlInfo.textContent = n ? ('محفوظ على جهازك: ' + n + ' ملف صوت — يشتغل من غير نت') : 'مفيش صوت محفوظ — التطبيق بينزّل القرآن كله أوفلاين أول ما تفتحه على واي فاي';
   }
   // ---------- offline queue: كل سور القارئ ----------
   const dlBox = el('div', 'qa-dlbox'); dlBox.hidden = true; player.append(dlBox);
   const offStat = el('div', 'qa-offstat'); player.append(offStat);
-  const bAll = el('button', 'qa-btn', '⬇ نزّل كل سور القارئ'); bAll.type = 'button'; ctr.append(bAll);
+  const bLater = el('button', 'qa-btn qa-dlstart', '⬇ ابدأ تحميل القرآن أوفلاين'); bLater.type = 'button'; bLater.hidden = true; player.append(bLater);
   const Q = makeQueue();
   Q.onChange((st) => {
     if (!st.total) { dlBox.hidden = true; return; }
+    bLater.hidden = true;
     dlBox.hidden = false;
     const pct = Math.round((100 * st.done) / st.total);
     dlBox.innerHTML = '<div class="qa-dlb">' + (st.finished ? '✔ «' + esc(st.label) + '» اتنزّل بالكامل — بيشتغل أوفلاين' : 'بننزّل «' + esc(st.label) + '»: ' + st.done + ' من ' + st.total + ' ' + st.unit + ' (' + pct + '%)') + '</div>'
@@ -285,7 +286,12 @@ export function initApp(root, D) {
     Q.start(R[ri][0], reciterItems(ri, mi), isAyah ? 56 * 1024 : 6.8e6, isAyah ? 'آية' : 'سورة');
     try { localStorage.setItem('qa-offline-started', '1'); } catch (e) {}
   }
-  bAll.onclick = () => { if (queue && queue.kind === 'surah') startAll(queue.r, queue.m); else startAll(0, 0); };
+  bLater.onclick = () => {
+    bLater.hidden = true;
+    let o = null; try { o = JSON.parse(localStorage.getItem('qa-resume') || 'null'); } catch (e) {}
+    const ri = o && typeof o.r === 'number' ? o.r : 0, mi = o && typeof o.m === 'number' ? o.m : 0;
+    startAll(ri, mi);
+  };
   async function offStatus() {
     const st0 = Q.state();
     if (st0 && st0.total) { offStat.className = 'qa-offstat ' + (st0.missing ? 'miss' : 'ok'); offStat.textContent = st0.missing ? ('أوفلاين: ناقص ' + st0.missing + ' ' + st0.unit + ' من «' + st0.label + '»') : ('أوفلاين كامل ✓ — «' + st0.label + '» محفوظ بالكامل'); return; }
@@ -312,7 +318,7 @@ export function initApp(root, D) {
     let o = null; try { o = JSON.parse(localStorage.getItem('qa-resume') || 'null'); } catch (e) {}
     const ri = o && typeof o.r === 'number' ? o.r : 0, mi = o && typeof o.m === 'number' ? o.m : 0;
     const estItems = R[ri] ? reciterItems(ri, mi) : S;
-    const estPer = ayahFolderFor(ri, mi) ? 56 * 1024 : 6.8e6;
+    const estPer = ayahFolderFor(ri, mi) ? 28 * 1024 : 6.8e6;
     const est = Math.round((estItems.length * estPer) / 1048576) + ' ميجا تقريبًا';
     if (String(cn.type || '') !== 'wifi') { // نسأل إلا لو واي فاي متأكد — على iOS الـAPI مش موجود فمينفعش ننزّل 300 ميجا من غير سؤال
       dlBox.hidden = false;
@@ -320,7 +326,7 @@ export function initApp(root, D) {
       const bYes = el('button', 'qa-btn', 'نزّل دلوقتي'); bYes.type = 'button';
       const bNo = el('button', 'qa-btn', 'لاحقًا على واي فاي'); bNo.type = 'button';
       bYes.onclick = () => { dlBox.innerHTML = ''; startAll(ri, mi); };
-      bNo.onclick = () => { dlBox.hidden = true; };
+      bNo.onclick = () => { dlBox.hidden = true; bLater.hidden = false; };
       dlBox.append(bYes, bNo);
       return;
     }
@@ -1313,4 +1319,4 @@ export function initApp(root, D) {
 
   offerResume(); net(); refreshDl();
   { let k0 = 'r'; try { k0 = localStorage.getItem('qa-tab') || 'r'; } catch (e) {} showTab(panels[k0] ? k0 : 'r'); }
-}
+              }
