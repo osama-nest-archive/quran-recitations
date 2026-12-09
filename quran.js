@@ -283,7 +283,7 @@ export function initApp(root, D) {
     if (!R[ri]) return;
     const m = R[ri][1][mi || 0];
     const isAyah = !!ayahFolderFor(ri, mi);
-    Q.start(R[ri][0], reciterItems(ri, mi), isAyah ? 56 * 1024 : 6.8e6, isAyah ? 'آية' : 'سورة');
+    Q.start(R[ri][0], reciterItems(ri, mi), isAyah ? 28 * 1024 : 6.8e6, isAyah ? 'آية' : 'سورة');
     try { localStorage.setItem('qa-offline-started', '1'); } catch (e) {}
   }
   bLater.onclick = () => {
@@ -1319,4 +1319,4 @@ export function initApp(root, D) {
 
   offerResume(); net(); refreshDl();
   { let k0 = 'r'; try { k0 = localStorage.getItem('qa-tab') || 'r'; } catch (e) {} showTab(panels[k0] ? k0 : 'r'); }
-              }
+                                                                                         }
